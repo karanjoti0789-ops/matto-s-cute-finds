@@ -3,7 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import CuteStickers from "@/components/CuteStickers";
 import MemoryGame from "@/components/MemoryGame";
 import MottoSection from "@/components/MottoSection";
-import GiftIdeasSection from "@/components/GiftIdeasSection";
+import RoastSection from "@/components/RoastSection";
 import BirthdayWishes from "@/components/BirthdayWishes";
 import FooterSection from "@/components/FooterSection";
 
@@ -15,8 +15,8 @@ const Index = () => {
         <HeroSection />
         <CuteStickers />
         <MemoryGame />
+        <RoastSection />
         <MottoSection />
-        <GiftIdeasSection />
         <BirthdayWishes />
         <FooterSection />
       </main>
