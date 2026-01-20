@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 
 const stickerData = [
+  { img: "/bunny.png", label: "Chubby Bunny", color: "from-pink-soft to-peach" },
+  { img: "/bubu.png", label: "Bubu & Dudu", color: "from-primary to-coral" },
+  { img: "/stars.png", label: "Sparkles", color: "from-yellow-soft to-peach" },
   { emoji: "🎂", label: "Cake", color: "from-pink-soft to-peach" },
   { emoji: "💖", label: "Love", color: "from-primary to-coral" },
   { emoji: "🌸", label: "Blossom", color: "from-pink-soft to-lavender" },
@@ -13,15 +16,12 @@ const stickerData = [
   { emoji: "🎀", label: "Ribbon", color: "from-pink-soft to-primary" },
   { emoji: "🌈", label: "Rainbow", color: "from-yellow-soft to-lavender" },
   { emoji: "🍭", label: "Candy", color: "from-peach to-yellow-soft" },
-  { emoji: "🌙", label: "Moon", color: "from-lavender to-pink-soft" },
   { emoji: "🪄", label: "Magic", color: "from-lavender to-primary" },
-  { emoji: "💫", label: "Sparkle", color: "from-yellow-soft to-peach" },
-  { emoji: "🐻", label: "Bear", color: "from-peach to-coral" },
 ];
 
 const CuteStickers = () => {
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-background via-lavender/20 to-background overflow-hidden">
+    <section className="py-20 px-4 bg-gradient-to-b from-background via-lavender/30 to-background overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -34,13 +34,13 @@ const CuteStickers = () => {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
         >
-          Collect Cute Stickers! 🌟
+          Siblings' Special Stickers! ✨
         </motion.h2>
-        <p className="text-muted-foreground font-cute mb-12">
-          Tap on stickers to see them dance! 💃
+        <p className="text-muted-foreground font-cute mb-12 text-lg">
+          Tap to see the cutest characters dance! 🐾
         </p>
 
-        <div className="grid grid-cols-4 md:grid-cols-8 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-6">
           {stickerData.map((sticker, index) => (
             <motion.div
               key={index}
@@ -49,22 +49,24 @@ const CuteStickers = () => {
               viewport={{ once: true }}
               transition={{
                 type: "spring",
-                stiffness: 200,
+                stiffness: 260,
+                damping: 20,
                 delay: index * 0.05,
               }}
               whileHover={{
-                scale: 1.4,
-                rotate: [0, -15, 15, -15, 0],
-                transition: { duration: 0.5 },
+                scale: 1.2,
+                rotate: [0, -10, 10, -10, 0],
+                transition: { duration: 0.3 },
               }}
-              whileTap={{
-                scale: 0.8,
-                rotate: 360,
-              }}
-              className={`aspect-square bg-gradient-to-br ${sticker.color} rounded-cute p-2 md:p-3 shadow-cute cursor-pointer hover:shadow-cute-lg transition-shadow flex flex-col items-center justify-center`}
+              whileTap={{ scale: 0.9, rotate: 360 }}
+              className={`aspect-square bg-gradient-to-br ${sticker.color} rounded-3xl p-3 shadow-xl cursor-pointer flex flex-col items-center justify-center border-4 border-white/50 backdrop-blur-sm`}
             >
-              <span className="text-2xl md:text-4xl">{sticker.emoji}</span>
-              <span className="text-[10px] md:text-xs text-foreground/70 font-cute mt-1 hidden md:block">
+              {sticker.img ? (
+                <img src={sticker.img} alt={sticker.label} className="w-full h-full object-contain rounded-2xl" />
+              ) : (
+                <span className="text-4xl md:text-5xl">{sticker.emoji}</span>
+              )}
+              <span className="text-[10px] md:text-xs text-foreground/80 font-bold font-cute mt-2">
                 {sticker.label}
               </span>
             </motion.div>

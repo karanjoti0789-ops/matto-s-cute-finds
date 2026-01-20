@@ -15,89 +15,104 @@ const HeroSection = () => {
               top: `${Math.random() * 100}%`,
             }}
             animate={{
-              y: [0, -30, 0],
+              y: [0, -40, 0],
               rotate: [0, 360],
-              opacity: [0.2, 0.5, 0.2],
+              opacity: [0.1, 0.4, 0.1],
             }}
             transition={{
-              duration: 5 + Math.random() * 5,
+              duration: 4 + Math.random() * 6,
               repeat: Infinity,
               delay: Math.random() * 2,
             }}
           >
-            {["✨", "💖", "⭐", "🌸", "💫"][i % 5]}
+            {["✨", "💖", "⭐", "🌸", "💫", "🎈"][i % 6]}
           </motion.div>
         ))}
       </div>
 
-      {/* Main character */}
-      <motion.div
-        initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 150, damping: 12 }}
-        className="relative z-10"
-      >
-        <motion.img
-          src={mattoCharacter}
-          alt="Matto - Cute Birthday Bear"
-          className="w-56 h-56 md:w-72 md:h-72 drop-shadow-2xl"
-          animate={{ y: [0, -15, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        />
-        {/* Glow effect */}
-        <div className="absolute inset-0 bg-primary/30 blur-3xl rounded-full -z-10 scale-150" />
-        
-        {/* Floating hearts around character */}
-        {[...Array(5)].map((_, i) => (
+      {/* Main characters */}
+      <div className="flex flex-col md:flex-row items-center gap-8 relative z-10 mb-8">
+        <motion.div
+          initial={{ x: -100, opacity: 0, rotate: -20 }}
+          animate={{ x: 0, opacity: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 100, damping: 10 }}
+          className="relative"
+        >
+          <motion.img
+            src="/bunny.png"
+            alt="Cute Bunny"
+            className="w-48 h-48 md:w-64 md:h-64 drop-shadow-2xl"
+            animate={{ y: [0, -10, 0], rotate: [-2, 2, -2] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="relative"
+        >
+          <motion.img
+            src="/bubu.png"
+            alt="Bubu & Dudu"
+            className="w-56 h-56 md:w-80 md:h-80 drop-shadow-[0_0_20px_rgba(255,182,193,0.5)]"
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+
+        {/* Floating stickers decoration */}
+        {[...Array(6)].map((_, i) => (
           <motion.span
             key={i}
-            className="absolute text-2xl"
+            className="absolute text-3xl md:text-4xl pointer-events-none"
             style={{
-              top: `${10 + i * 20}%`,
-              left: i % 2 === 0 ? "-20%" : "100%",
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
             }}
+            initial={{ scale: 0 }}
             animate={{
-              x: i % 2 === 0 ? [0, 20, 0] : [0, -20, 0],
-              y: [0, -10, 0],
-              scale: [1, 1.2, 1],
+              scale: [0, 1.2, 1],
+              x: [0, (i % 2 === 0 ? 30 : -30), 0],
+              y: [0, -20, 0]
             }}
-            transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              delay: i * 0.5,
+              scale: { duration: 0.5 }
+            }}
           >
-            💕
+            {["🍬", "🎀", "🧸", "🍰", "🌟", "💖"][i]}
           </motion.span>
         ))}
-      </motion.div>
+      </div>
 
       {/* Birthday text */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-        className="text-center mt-8 z-10"
+        transition={{ delay: 0.6, duration: 0.8 }}
+        className="text-center z-10"
       >
         <motion.h1
-          className="text-5xl md:text-7xl font-bold font-cute text-pink-deep"
-          animate={{ scale: [1, 1.02, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
+          className="text-5xl md:text-8xl font-bold font-cute text-pink-deep drop-shadow-md"
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         >
-          Happy Birthday!
+          Happy Birthday
         </motion.h1>
-        <motion.p
-          className="text-2xl md:text-3xl font-cute text-foreground/80 mt-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 1, type: "spring" }}
+          className="mt-4"
         >
-          🎂 To the sweetest 🎂
-        </motion.p>
-        <motion.h2
-          className="text-6xl md:text-8xl font-bold font-cute text-primary mt-2"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.2, type: "spring" }}
-        >
-          Matto 💕
-        </motion.h2>
+          <span className="text-6xl md:text-9xl font-bold font-cute text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary via-coral to-primary bg-300% animate-gradient">
+            Sister! 💕
+          </span>
+        </motion.div>
       </motion.div>
 
       {/* Birthday wishes */}

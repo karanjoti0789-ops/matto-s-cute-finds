@@ -11,28 +11,33 @@ const BirthdayWishes = () => {
         className="max-w-3xl mx-auto text-center"
       >
         <motion.div
-          className="relative inline-block mb-8"
+          className="relative flex justify-center items-end gap-0 mb-8"
           animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
           <img
-            src={mattoCharacter}
-            alt="Matto"
-            className="w-40 h-40 md:w-52 md:h-52 mx-auto drop-shadow-2xl"
+            src="/bunny.png"
+            alt="Bunny"
+            className="w-32 h-32 md:w-44 md:h-44 -mr-8 z-10 drop-shadow-xl"
           />
-          {/* Sparkles around character */}
-          {[...Array(6)].map((_, i) => (
+          <img
+            src="/bubu.png"
+            alt="Bubu"
+            className="w-40 h-40 md:w-56 md:h-56 z-0 drop-shadow-2xl"
+          />
+          {/* Sparkles around characters */}
+          {[...Array(8)].map((_, i) => (
             <motion.span
               key={i}
-              className="absolute text-xl"
+              className="absolute text-2xl"
               style={{
-                top: `${20 + Math.sin(i * 60 * (Math.PI / 180)) * 45}%`,
-                left: `${50 + Math.cos(i * 60 * (Math.PI / 180)) * 60}%`,
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
               }}
-              animate={{ opacity: [0, 1, 0], scale: [0.5, 1, 0.5] }}
-              transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
+              animate={{ opacity: [0, 1, 0], scale: [0.5, 1.2, 0.5], rotate: [0, 180] }}
+              transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
             >
-              ✨
+              {["✨", "⭐", "💫"][i % 3]}
             </motion.span>
           ))}
         </motion.div>
@@ -49,7 +54,7 @@ const BirthdayWishes = () => {
             animate={{ scale: [1, 1.02, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            Dear Matto 💕
+            Dear Sister 💕
           </motion.h2>
 
           <div className="space-y-4 text-lg md:text-xl font-cute text-foreground/80 leading-relaxed">

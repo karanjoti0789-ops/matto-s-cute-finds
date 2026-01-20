@@ -2,10 +2,9 @@ import FloatingHearts from "@/components/FloatingHearts";
 import HeroSection from "@/components/HeroSection";
 import CuteStickers from "@/components/CuteStickers";
 import MemoryGame from "@/components/MemoryGame";
-import MottoSection from "@/components/MottoSection";
-import RoastSection from "@/components/RoastSection";
 import BirthdayWishes from "@/components/BirthdayWishes";
 import FooterSection from "@/components/FooterSection";
+import CatchBunnyGame from "@/components/CatchBunnyGame";
 
 const Index = () => {
   return (
@@ -14,10 +13,9 @@ const Index = () => {
       <main className="relative z-10">
         <HeroSection />
         <CuteStickers />
+        <CatchBunnyGame />
         <MemoryGame />
-        <RoastSection />
-        <MottoSection />
-        <BirthdayWishes />
+        {/* <BirthdayWishes /> */}
         <FooterSection />
       </main>
     </div>
